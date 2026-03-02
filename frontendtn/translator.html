@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio Translator - Kural Braille</title>
+    <link rel="stylesheet" href="translator-styles.css">
+</head>
+<body>
+    <div class="translator-container">
+        <!-- Header Navigation -->
+        <div class="nav-bar">
+            <div class="nav-left">
+                <span class="nav-icon">K</span>
+                <div class="nav-title-container">
+                    <span class="nav-title" id="navTitle">KURAL BRAILLE</span>
+                    <div class="dropdown-menu" id="dropdownMenu">
+                        <div class="dropdown-item" onclick="openProfile()">
+                            <span class="dropdown-icon">👤</span>
+                            <span>My Profile</span>
+                        </div>
+                        <div class="dropdown-item" onclick="openSettings()">
+                            <span class="dropdown-icon">⚙️</span>
+                            <span>Settings</span>
+                        </div>
+                        <div class="dropdown-item" onclick="logout()">
+                            <span class="dropdown-icon">🚪</span>
+                            <span>Log Out</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="nav-right">
+                <button class="nav-btn" onclick="window.location.href='dashboard.html'">HOME</button>
+                <button class="nav-btn active">BRAILLE</button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="translator-header">
+                <h1>Audio to Braille Translator</h1>
+                <p>Speak in any language and get real-time Braille translation</p>
+            </div>
+
+            <!-- Audio Recording Section -->
+            <div class="recording-section">
+                <div class="microphone-container">
+                    <button class="mic-button" id="micButton">
+                        <span class="mic-icon">🎙️</span>
+                    </button>
+                    <div class="recording-status" id="recordingStatus">Click to start recording</div>
+                </div>
+
+                <!-- Audio Visualization -->
+                <div class="audio-visualizer" id="audioVisualizer">
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                </div>
+            </div>
+
+            <!-- Language Selection -->
+            <div class="language-section">
+                <h3>Select Target Language</h3>
+                <div class="language-buttons">
+                    <button class="lang-btn active" data-lang="tamil">தமிழ் (Tamil)</button>
+                    <button class="lang-btn" data-lang="kannada">ಕನ್ನಡ (Kannada)</button>
+                    <button class="lang-btn" data-lang="telugu">తెలుగు (Telugu)</button>
+                    <button class="lang-btn" data-lang="malayalam">മലയാളം (Malayalam)</button>
+                    <button class="lang-btn" data-lang="hindi">हिंदी (Hindi)</button>
+                </div>
+            </div>
+
+            <!-- Text Input Section -->
+            <div class="input-section">
+                <h3>Recognized Text</h3>
+                <textarea 
+                    id="textInput" 
+                    placeholder="Recognized speech will appear here... You can also type directly."
+                    rows="4"
+                ></textarea>
+                <button class="translate-btn" id="translateBtn">Translate to Braille</button>
+            </div>
+
+            <!-- Braille Output Section -->
+            <div class="output-section">
+                <h3>Braille Output</h3>
+                <div class="braille-display" id="brailleOutput">
+                    <div class="braille-text">⠠⠺⠁⠊⠞⠊⠝⠛ ⠋⠕⠗ ⠊⠝⠏⠥⠞...</div>
+                    <div class="braille-translation">Waiting for input...</div>
+                </div>
+                
+                <!-- Braille Controls -->
+                <div class="braille-controls">
+                    <button class="control-btn" id="playBtn">▶️ Play Audio</button>
+                    <button class="control-btn" id="copyBtn">📋 Copy Braille</button>
+                    <button class="control-btn" id="printBtn">🖨️ Print</button>
+                    <button class="control-btn" id="clearBtn">🗑️ Clear</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="translator-script.js"></script>
+</body>
+</html>

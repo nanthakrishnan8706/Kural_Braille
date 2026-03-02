@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Kural Braille</title>
+    <link rel="stylesheet" href="dashboard-styles.css">
+</head>
+<body>
+    <!-- Main Dashboard Section -->
+    <div class="dashboard-container section" id="main-dashboard">
+        <div class="nav-bar">
+            <div class="nav-left">
+                <span class="nav-icon">K</span>
+                <div class="nav-title-container">
+                    <span class="nav-title" id="navTitle">KURAL BRAILLE</span>
+                    <div class="dropdown-menu" id="dropdownMenu">
+                        <div class="dropdown-item" onclick="openProfile()">
+                            <span class="dropdown-icon">👤</span>
+                            <span>My Profile</span>
+                        </div>
+                        <div class="dropdown-item" onclick="openSettings()">
+                            <span class="dropdown-icon">⚙️</span>
+                            <span>Settings</span>
+                        </div>
+                        <div class="dropdown-item" onclick="logout()">
+                            <span class="dropdown-icon">🚪</span>
+                            <span>Log Out</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="nav-right">
+                <span class="nav-item">HOME</span>
+                <span class="nav-item" onclick="window.location.href='translator.html'" style="cursor: pointer;">BRAILLE</span>
+            </div>
+        </div>
+        
+        <div class="header-section">
+            <h3 class="subtitle">LINGUISTIC ACCESSIBILITY ENGINE</h3>
+        </div>
+        
+        <div class="main-content">
+            <div class="title-section">
+                <h1 class="main-title">
+                    <span class="title-white">KURAL</span>
+                    <span class="title-gray">BRAILLE</span>
+                </h1>
+            </div>
+            
+            <div class="description-section">
+                <p class="description">
+                    Real-time conversion of live tour narration into 
+                    <span class="highlight">regional-language Braille</span>.
+                </p>
+            </div>
+            
+            <div class="action-section">
+                <button class="initialize-btn" onclick="window.location.href='translator.html'">
+                    <span class="btn-text">INITIALIZE TERMINAL</span>
+                    <span class="btn-dot">●</span>
+                </button>
+            </div>
+        </div>
+        
+        <div class="version-info">
+            <span class="version">v1.0.1</span>
+        </div>
+        
+        <div class="scroll-indicator">
+            <span>Scroll Down</span>
+            <div class="scroll-arrow">↓</div>
+        </div>
+    </div>
+
+    <!-- Field Validation Section (now second) -->
+    <div class="validation-container section" id="validation-section">
+        <div class="validation-content">
+            <div class="validation-badge">
+                <span class="badge-icon">👥</span>
+                <span class="badge-text">LIVE FIELD VALIDATION</span>
+            </div>
+            
+            <div class="validation-main">
+                <div class="validation-text">
+                    <p class="validation-category">ACTIVE PILOT PROGRAM</p>
+                    <h2 class="validation-title">FIELD VALIDATION CONDUCTED</h2>
+                    <p class="validation-description">
+                        Direct testing and feedback sessions conducted with 30+ visually 
+                        impaired users to verify real-time tactile output accuracy.
+                    </p>
+                </div>
+                
+                <div class="validation-image">
+                    <div class="image-placeholder">
+                        <div class="hands-illustration">
+                            <div class="hand-typing">👋</div>
+                            <div class="braille-device">⠿⠿⠿</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Patent Section (now third) -->
+    <div class="patent-container section" id="patent-section">
+        <div class="patent-content">
+            <div class="patent-icon">
+                <div class="icon-shield">
+                    <span class="shield-symbol">🛡</span>
+                </div>
+            </div>
+            
+            <div class="patent-header">
+                <p class="patent-category">INTELLECTUAL PROPERTY</p>
+                <h2 class="patent-title">
+                    <span class="patent-word">PATENT</span>
+                    <span class="patent-word">PUBLISHED</span>
+                </h2>
+            </div>
+            
+            <div class="patent-details">
+                <div class="patent-number">
+                    <span class="globe-icon">🌐</span>
+                    <span class="number-text">CBR NO. 2024-IP-042</span>
+                </div>
+            </div>
+            
+            <div class="patent-description">
+                <p>Proprietary phonetic mapping engine and tactile feedback synchronization protocol officially protected.</p>
+            </div>
+        </div>
+        
+        <div class="footer-section">
+            <div class="developer-info">
+                <p class="developed-by">DEVELOPED BY</p>
+                <p class="company-name">Brilliant Minds</p>
+            </div>
+            
+            <div class="event-info">
+                <p class="event-title">HACKATHON ENTRANT</p>
+                <p class="event-name">10L Startup Visionary</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div class="modal" id="profileModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>My Profile</h2>
+                <span class="close" onclick="closeModal('profileModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="profile-section">
+                    <div class="profile-avatar">
+                        <span class="avatar-icon">👤</span>
+                    </div>
+                    <div class="profile-info">
+                        <div class="form-group">
+                            <label>Username</label>
+                            <input type="text" id="username" value="user@kuralbraille.com" readonly>
+                            <button class="edit-btn" onclick="editProfile()">Edit</button>
+                        </div>
+                        <div class="form-group">
+                            <label>Privacy Settings</label>
+                            <div class="privacy-options">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" checked> Share usage analytics
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox"> Allow data collection for improvements
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" checked> Enable voice data processing
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button class="save-btn" onclick="saveProfile()">Save Changes</button>
+                    <button class="cancel-btn" onclick="closeModal('profileModal')">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal" id="settingsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Settings</h2>
+                <span class="close" onclick="closeModal('settingsModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="settings-section">
+                    <div class="setting-item">
+                        <label>Theme</label>
+                        <div class="theme-toggle">
+                            <button class="theme-btn active" id="darkTheme" onclick="setTheme('dark')">
+                                <span class="theme-icon">🌙</span>
+                                <span>Dark</span>
+                            </button>
+                            <button class="theme-btn" id="lightTheme" onclick="setTheme('light')">
+                                <span class="theme-icon">☀️</span>
+                                <span>Light</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="setting-item">
+                        <label>Language Preferences</label>
+                        <select class="setting-select">
+                            <option value="auto">Auto-detect</option>
+                            <option value="tamil">Tamil</option>
+                            <option value="kannada">Kannada</option>
+                            <option value="telugu">Telugu</option>
+                            <option value="malayalam">Malayalam</option>
+                            <option value="hindi">Hindi</option>
+                        </select>
+                    </div>
+                    <div class="setting-item">
+                        <label>Audio Quality</label>
+                        <select class="setting-select">
+                            <option value="high">High Quality</option>
+                            <option value="medium" selected>Medium Quality</option>
+                            <option value="low">Low Quality</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button class="save-btn" onclick="saveSettings()">Save Settings</button>
+                    <button class="cancel-btn" onclick="closeModal('settingsModal')">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="dashboard-script.js"></script>
+</body>
+</html>

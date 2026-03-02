@@ -1,0 +1,473 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Courier New', monospace;
+    background: #000000;
+    color: #ffffff;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.translator-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Navigation */
+.nav-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    border-bottom: 1px solid #333;
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.nav-icon {
+    width: 40px;
+    height: 40px;
+    background: #ffffff;
+    color: #000000;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.nav-title {
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    position: relative;
+}
+
+.nav-title-container {
+    position: relative;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: 8px;
+    min-width: 180px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+    z-index: 1000;
+    margin-top: 10px;
+}
+
+.dropdown-menu.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    color: #ccc;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-bottom: 1px solid #333;
+}
+
+.dropdown-item:last-child {
+    border-bottom: none;
+}
+
+.dropdown-item:hover {
+    background: #333;
+    color: #fff;
+}
+
+.dropdown-icon {
+    font-size: 16px;
+    width: 20px;
+    text-align: center;
+}
+
+.nav-right {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.nav-btn {
+    background: transparent;
+    border: 1px solid #555;
+    color: #888;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.nav-btn:hover {
+    border-color: #777;
+    color: #aaa;
+}
+
+.nav-btn.active {
+    background: #ffffff;
+    color: #000000;
+    border-color: #ffffff;
+}
+
+.nav-item {
+    font-size: 14px;
+    color: #888;
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    padding: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.translator-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.translator-header h1 {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    color: #ffffff;
+}
+
+.translator-header p {
+    font-size: 18px;
+    color: #888;
+}
+
+/* Recording Section */
+.recording-section {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.microphone-container {
+    margin-bottom: 30px;
+}
+
+.mic-button {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    box-shadow: 0 10px 30px rgba(255, 255, 255, 0.3);
+}
+
+.mic-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 15px 40px rgba(255, 255, 255, 0.4);
+}
+
+.mic-button.recording {
+    background: linear-gradient(135deg, #4444ff, #3333cc);
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+.mic-icon {
+    font-size: 40px;
+    color: #333;
+}
+
+.recording-status {
+    font-size: 16px;
+    color: #888;
+    margin-bottom: 20px;
+}
+
+.recording-status.active {
+    color: #44ff44;
+    animation: blink 1s ease-in-out infinite;
+}
+
+/* Audio Visualizer */
+.audio-visualizer {
+    display: flex;
+    justify-content: center;
+    align-items: end;
+    gap: 5px;
+    height: 60px;
+    margin-bottom: 30px;
+}
+
+.wave-bar {
+    width: 8px;
+    height: 20px;
+    background: #444;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.audio-visualizer.active .wave-bar {
+    background: #44ff44;
+    animation: wave 1s ease-in-out infinite;
+}
+
+.audio-visualizer.active .wave-bar:nth-child(1) { animation-delay: 0s; }
+.audio-visualizer.active .wave-bar:nth-child(2) { animation-delay: 0.1s; }
+.audio-visualizer.active .wave-bar:nth-child(3) { animation-delay: 0.2s; }
+.audio-visualizer.active .wave-bar:nth-child(4) { animation-delay: 0.3s; }
+.audio-visualizer.active .wave-bar:nth-child(5) { animation-delay: 0.4s; }
+
+/* Language Selection */
+.language-section {
+    margin-bottom: 40px;
+}
+
+.language-section h3 {
+    font-size: 20px;
+    margin-bottom: 20px;
+    color: #ffffff;
+}
+
+.language-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+}
+
+.lang-btn {
+    background: transparent;
+    border: 2px solid #444;
+    color: #888;
+    padding: 12px 24px;
+    border-radius: 25px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: inherit;
+}
+
+.lang-btn:hover {
+    border-color: #666;
+    color: #aaa;
+}
+
+.lang-btn.active {
+    background: #ffffff;
+    color: #000000;
+    border-color: #ffffff;
+}
+
+/* Input Section */
+.input-section {
+    margin-bottom: 40px;
+}
+
+.input-section h3 {
+    font-size: 20px;
+    margin-bottom: 15px;
+    color: #ffffff;
+}
+
+#textInput {
+    width: 100%;
+    background: #1a1a1a;
+    border: 2px solid #444;
+    color: #ffffff;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-family: inherit;
+    resize: vertical;
+    margin-bottom: 15px;
+}
+
+#textInput:focus {
+    outline: none;
+    border-color: #666;
+}
+
+.translate-btn {
+    background: linear-gradient(135deg, #4444ff, #3333cc);
+    color: #ffffff;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+}
+
+.translate-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(68, 68, 255, 0.3);
+}
+
+/* Output Section */
+.output-section h3 {
+    font-size: 20px;
+    margin-bottom: 20px;
+    color: #ffffff;
+}
+
+.braille-display {
+    background: #1a1a1a;
+    border: 2px solid #444;
+    border-radius: 10px;
+    padding: 30px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.braille-text {
+    font-size: 24px;
+    color: #ffffff;
+    margin-bottom: 15px;
+    letter-spacing: 3px;
+    line-height: 1.5;
+    font-family: 'Courier New', monospace;
+}
+
+.braille-translation {
+    font-size: 16px;
+    color: #888;
+    font-style: italic;
+}
+
+.braille-controls {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.control-btn {
+    background: transparent;
+    border: 2px solid #444;
+    color: #888;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.control-btn:hover {
+    border-color: #666;
+    color: #aaa;
+    transform: translateY(-1px);
+}
+
+/* Animations */
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+@keyframes blink {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+@keyframes wave {
+    0%, 100% {
+        height: 20px;
+    }
+    50% {
+        height: 50px;
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .main-content {
+        padding: 20px;
+    }
+    
+    .translator-header h1 {
+        font-size: 2rem;
+    }
+    
+    .mic-button {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .mic-icon {
+        font-size: 30px;
+    }
+    
+    .language-buttons {
+        justify-content: center;
+    }
+    
+    .lang-btn {
+        font-size: 12px;
+        padding: 10px 16px;
+    }
+    
+    .nav-bar {
+        padding: 15px 20px;
+    }
+    
+    .nav-right {
+        gap: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .translator-header h1 {
+        font-size: 1.8rem;
+    }
+    
+    .braille-controls {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .control-btn {
+        width: 200px;
+    }
+    
+    .nav-bar {
+        flex-direction: column;
+        gap: 15px;
+    }
+}

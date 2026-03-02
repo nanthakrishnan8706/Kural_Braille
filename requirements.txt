@@ -1,0 +1,15 @@
+faster-whisper
+sounddevice
+scipy
+torch
+torchaudio
+librosa
+soundfile
+openai-whisper
+num2words
+torch
+transformers
+sentencepiece
+sacremoses
+TTS
+soundfile

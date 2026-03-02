@@ -1,0 +1,188 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: #000000;
+    background-image: 
+        radial-gradient(circle at 20px 20px, #222 2px, transparent 2px),
+        radial-gradient(circle at 60px 20px, #222 2px, transparent 2px),
+        radial-gradient(circle at 20px 60px, #222 2px, transparent 2px),
+        radial-gradient(circle at 60px 60px, #222 2px, transparent 2px),
+        radial-gradient(circle at 20px 100px, #222 2px, transparent 2px),
+        radial-gradient(circle at 60px 100px, #222 2px, transparent 2px);
+    background-size: 80px 120px;
+    background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.company-container {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.company-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at center, transparent 0%, rgba(0, 0, 0, 0.3) 100%);
+    pointer-events: none;
+}
+
+.company-content {
+    text-align: center;
+    animation: fadeInUp 1.5s ease-out;
+    position: relative;
+    z-index: 1;
+}
+
+.company-name {
+    font-size: 4rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 20px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+.company-tagline {
+    font-size: 1.2rem;
+    color: #cccccc;
+    margin-bottom: 40px;
+    font-weight: 300;
+    letter-spacing: 1px;
+    opacity: 0;
+    animation: fadeIn 2s ease-out 1s forwards;
+}
+
+.continue-btn {
+    padding: 15px 40px;
+    background: transparent;
+    color: #ffffff;
+    border: 2px solid #ffffff;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    opacity: 0;
+    animation: fadeIn 2s ease-out 2s forwards;
+}
+
+.continue-btn:hover {
+    background: #ffffff;
+    color: #000000;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(255, 255, 255, 0.3);
+}
+
+.continue-btn:active {
+    transform: translateY(0);
+}
+
+.braille-decoration {
+    position: absolute;
+    font-size: 3rem;
+    color: #333;
+    opacity: 0.3;
+    font-family: 'Courier New', monospace;
+    pointer-events: none;
+    animation: float 6s ease-in-out infinite;
+}
+
+.braille-left {
+    left: 10%;
+    top: 30%;
+    animation-delay: 0s;
+}
+
+.braille-right {
+    right: 10%;
+    bottom: 30%;
+    animation-delay: 3s;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+    }
+    to {
+        text-shadow: 0 0 30px rgba(255, 255, 255, 0.8), 0 0 40px rgba(255, 255, 255, 0.6);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+        opacity: 0.3;
+    }
+    50% {
+        transform: translateY(-20px);
+        opacity: 0.5;
+    }
+}
+
+@media (max-width: 768px) {
+    .company-name {
+        font-size: 2.5rem;
+        letter-spacing: 2px;
+    }
+    
+    .company-tagline {
+        font-size: 1rem;
+        margin-bottom: 30px;
+    }
+    
+    .continue-btn {
+        padding: 12px 30px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .company-name {
+        font-size: 2rem;
+        letter-spacing: 1px;
+    }
+    
+    .company-tagline {
+        font-size: 0.9rem;
+    }
+}
