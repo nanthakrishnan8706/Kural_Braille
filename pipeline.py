@@ -34,7 +34,7 @@ def audio_to_braille_pipeline(
     if not translated_text or not translated_text.strip():
         raise RuntimeError("Empty translation")
 
-    # 3️⃣ Text → Braille
+    # 3️⃣ Text → Braille used in pr
     braille_output = text_to_braille(translated_text, lang_code)
 
     return {
