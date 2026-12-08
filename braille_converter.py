@@ -207,7 +207,7 @@ braille_maps = {
     " ": " ",    # Keep space as is
 }
 }
-
+#--used-for-well----
 # ---------------- TEXT → BRAILLE ----------------
 def text_to_braille(text, lang):
     mapping = braille_maps.get(lang, {})
